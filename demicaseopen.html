@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<html style="display:block; overflow-x: hidden; overflow-y: hidden; margin: 0; padding: 0; border: none !important; outline: none;">
+
+
+<head>
+    <title>QUEERZ!</title>
+    <link rel="stylesheet" href="styles.css">
+	<script src="jquery-4.1.0.min.js"></script>
+	<script>
+    let items = {
+	simple: {
+		skin: "Álbum aespa - Lemonade CAN Ver (Giselle)",
+		img: "https://pigrabbit.es/cdn/shop/files/aespa-lemonade-2nd-album-can-ver-giselle-ver-main-image.jpg?v=1795209946&width=1200"
+	},
+	middle: {
+		skin: "Video felicitación de San",
+		img: "Mediafiles/San.png"
+	},
+	super: {
+		skin: "Paquete de Hirono Shelter Series",
+		img: "https://ae-pic-a1.aliexpress-media.com/kf/S07808cc3ef9c41f1a46c739baf6eeeafo.jpg_960x960.jpg"
+	}
+};
+function generate(ng) {
+	$('.raffle-roller-container').css({
+		transition: "sdf",
+		"margin-left": "0px"
+	}, 10).html('');
+	let randed2 = 2;
+	for(let i = 0;i < 101; i++) {
+		let element = '<div id="CardNumber'+i+'" class="item class_red_item" style="background-image:url('+items.simple.img+');"></div>';
+		let randed = randomInt(1,1000);
+		if(randed < 50) {
+			element = '<div id="CardNumber'+i+'" class="item class_red_item" style="background-image:url('+items.super.img+');"></div>';
+		} else if(500 < randed) {
+			element = '<div id="CardNumber'+i+'" class="item class_red_item" style="background-image:url('+items.middle.img+');"></div>';
+		}
+		$(element).appendTo('.raffle-roller-container');
+	}
+	setTimeout(function() {
+		if(randed2 == 2) {
+			goRoll(items.middle.skin, items.middle.img);
+		} else if(randed2 == 1) {
+			goRoll(items.super.skin, items.super.img);
+		} else {
+			goRoll(items.simple.skin, items.simple.img);
+		}
+	}, 500);
+}
+function goRoll(skin, skinimg) {
+	$('.raffle-roller-container').css({
+		transition: "all 8s cubic-bezier(.08,.6,0,1)"
+	});
+	$('#CardNumber78').css({
+		"background-image": "url("+skinimg+")"
+	});
+	setTimeout(function() {
+		$('#CardNumber78').addClass('winning-item');
+		$('#rolled').html(skin);
+		let win_element = "<a href='https://youtube.com/shorts/F8Grl9aH6v4?si=fdM2baUbillHLHGu' class='item class_red_item' style='background-image: url("+skinimg+")'></a>"
+		$(win_element).appendTo('.inventory');
+	}, 8500);
+	$('.raffle-roller-container').css('margin-left', '-6770px');
+}
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min)) + min;
+}
+</script>
+
+</head>
+
+
+<div class="header"
+    style="background-image: url(Mediafiles/header.jpg); position: relative ; display: block; margin: 0px; padding: 0px; width: 100%; height: 60px; opacity: 60%;  z-index: 1;">
+
+    <header style="display: flex; opacity: 100%;">
+
+    </header>
+
+
+</div>
+
+<body class="caseopener" style="margin: 0;">
+
+    <div class="raffle-roller">
+	<div class="raffle-roller-holder-hover"></div>
+	<div class="raffle-roller-holder">
+		<div class="raffle-roller-container" style="margin-left: 0px;">
+		</div>
+	</div>
+    </div>
+    <center><span style="font-size: 25px;"><span style="color: #342b47; font-family: bannerFont;" id="rolled">ROLL IT!</span>
+    <br>
+    <button onclick="generate(1);" style="color: #342b47; font-family: bannerFont; text-align: center; font-size: 40px; background-color: rgb(172, 132, 210); border-radius: 12px; border: #342b47, solid;">ABRIR CAJA</button>
+	</center>
+    <br>
+	
+    <div class="inventory">
+
+	</div>
+
+
+</body>
+
+</html>
